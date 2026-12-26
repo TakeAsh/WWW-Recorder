@@ -158,7 +158,9 @@ class WwwRecorder {
 
   static #editProgram = (event) => {
     const tr = event.currentTarget.parentNode;
-    window.open(`./editProgram.cgi?Provider=${d.querySelector('#Provider').value}&ID=${tr.dataset.id}`, 'editProgram');
+    const provider = encodeURIComponent(d.querySelector('#Provider').value);
+    const id = encodeURIComponent(tr.dataset.id);
+    window.open(`./editProgram.cgi?Provider=${provider}&ID=${id}`, 'editProgram');
   };
 
   static #limitPage(page) {
